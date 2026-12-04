@@ -15,7 +15,7 @@ always @(posedge clk or posedge rst)begin
     if (rst) bitcount<=0;
     else if (state_c == IDLE && start) bitcount <= 0;
     else if (state_c == SHIFT && tick) begin
-        if (bitcount == 15 && tick) bitcount <= 0;
+        if (bitcount == 15) bitcount <= 0;
         else bitcount <= bitcount + 1;
         end
 end
